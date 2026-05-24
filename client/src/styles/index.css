@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════
+   全局样式 — 纪实摄影质感基底
+   ═══════════════════════════════════════════════════════ */
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.muted.light') transparent;
+  }
+
+  body {
+    @apply antialiased;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  }
+
+  .dark body::before {
+    opacity: 0.04;
+  }
+
+  ::selection {
+    @apply bg-accent/30 text-gray-900 dark:text-gray-100;
+  }
+}
+
+@layer components {
+  /* 胶片边框卡片 */
+  .film-card {
+    @apply bg-paper-light dark:bg-paper-dark
+           border border-border-light dark:border-border-dark
+           shadow-film dark:shadow-film-dark
+           rounded-sm;
+    position: relative;
+  }
+
+  .film-card::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(196, 169, 125, 0.08);
+    pointer-events: none;
+    border-radius: 1px;
+  }
+
+  /* 控制按钮 */
+  .ctrl-btn {
+    @apply px-4 py-2 text-sm font-medium
+           border border-border-light dark:border-border-dark
+           bg-paper-light dark:bg-paper-dark
+           hover:bg-accent/10 dark:hover:bg-accent/20
+           text-gray-700 dark:text-gray-300
+           transition-all duration-200
+           disabled:opacity-40 disabled:cursor-not-allowed
+           rounded-sm;
+  }
+
+  .ctrl-btn-primary {
+    @apply ctrl-btn bg-accent/15 dark:bg-accent/25
+           border-accent/30 dark:border-accent/40
+           hover:bg-accent/25 dark:hover:bg-accent/35
+           text-gray-800 dark:text-gray-100;
+  }
+
+  /* 输入框 */
+  .input-field {
+    @apply w-full px-3 py-2 text-sm
+           bg-paper-light dark:bg-paper-dark
+           border border-border-light dark:border-border-dark
+           text-gray-900 dark:text-gray-100
+           placeholder-muted-light dark:placeholder-muted-dark
+           focus:outline-none focus:border-accent/50
+           rounded-sm transition-colors duration-200;
+  }
+
+  /* 进度条 */
+  .progress-track {
+    @apply h-1 w-full bg-border-light dark:bg-border-dark rounded-full overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full bg-accent transition-all duration-500 ease-out rounded-full;
+  }
+
+  /* 标签 */
+  .tag {
+    @apply inline-flex items-center px-2 py-0.5 text-xs
+           bg-accent/10 dark:bg-accent/20
+           text-gray-600 dark:text-gray-400
+           border border-accent/15 dark:border-accent/25
+           rounded-sm;
+  }
+
+  /* 滑块 */
+  .range-slider {
+    @apply w-full h-1 appearance-none bg-border-light dark:bg-border-dark
+           rounded-full outline-none cursor-pointer;
+  }
+
+  .range-slider::-webkit-slider-thumb {
+    @apply appearance-none w-4 h-4 rounded-full
+           bg-accent cursor-pointer
+           shadow-sm;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   动画
+   ═══════════════════════════════════════════════════════ */
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(196, 169, 125, 0.1), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.animate-breathe {
+  animation: breathe 2s ease-in-out infinite;
+}
